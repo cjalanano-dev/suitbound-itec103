@@ -57,10 +57,7 @@ each suit also has a "deep" resonance if you get even more cards in the rift whi
 
 ## How to Run
 
-### Option 1: just run the exe
-theres a `suitbound.exe` in the repo, you can just double click that to play
-
-### Option 2: open in godot
+### open in godot
 1. download Godot 4.6 with .NET support from https://godotengine.org/
 2. clone this repo
 3. open the project in godot (open project.godot)

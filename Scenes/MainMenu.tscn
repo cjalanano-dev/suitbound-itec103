@@ -1,0 +1,288 @@
+[gd_scene format=3 uid="uid://dhadcxxh7t76q"]
+
+[ext_resource type="Script" uid="uid://dpv82xglkl2yb" path="res://Scripts/MainMenu.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://b5cspa2euwme4" path="res://Assets/Cards/card_back_1.png" id="2_cardback"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rift"]
+bg_color = Color(0.05, 0, 0.1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5, 0.1, 0.9, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+shadow_color = Color(0.4, 0, 0.8, 0.6)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.04, 0.02, 0.1, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.1, 0.5, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.06, 0.04, 0.14, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.15, 0.65, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_size = 6
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.1, 0.05, 0.22, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.84, 0, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(1, 0.84, 0, 0.4)
+shadow_size = 10
+
+[node name="MainMenu" type="Control" unique_id=1685148984 node_paths=PackedStringArray("StartButton", "QuitButton", "FloatingCard1", "FloatingCard2", "RiftOrb")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+StartButton = NodePath("CenterLayout/MenuPanel/VBoxContainer/MarginInner/Buttons/StartButton")
+QuitButton = NodePath("CenterLayout/MenuPanel/VBoxContainer/MarginInner/Buttons/QuitButton")
+FloatingCard1 = NodePath("FloatingCard1")
+FloatingCard2 = NodePath("FloatingCard2")
+RiftOrb = NodePath("RiftOrb")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1757027912]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.035, 0.02, 0.07, 1)
+
+[node name="VignetteOverlay" type="ColorRect" parent="." unique_id=1448215936]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.25)
+
+[node name="FloatingCard1" type="TextureRect" parent="." unique_id=1644368670]
+modulate = Color(1, 1, 1, 0.35)
+texture_filter = 1
+layout_mode = 0
+offset_left = 80.0
+offset_top = 150.0
+offset_right = 280.0
+offset_bottom = 450.0
+rotation = -0.35
+pivot_offset = Vector2(100, 150)
+texture = ExtResource("2_cardback")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FloatingCard2" type="TextureRect" parent="." unique_id=1113539335]
+modulate = Color(1, 1, 1, 0.35)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 180.0
+offset_right = -120.0
+offset_bottom = 480.0
+grow_horizontal = 0
+rotation = 0.28
+pivot_offset = Vector2(100, 150)
+texture = ExtResource("2_cardback")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RiftOrb" type="Button" parent="." unique_id=1854696600]
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -310.0
+offset_right = 90.0
+offset_bottom = -130.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_filter = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_rift")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rift")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rift")
+theme_override_styles/focus = SubResource("StyleBoxFlat_rift")
+
+[node name="RiftLabel" type="Label" parent="RiftOrb" unique_id=1417421159]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.75, 0.35, 1, 0.9)
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SuitRow" type="HBoxContainer" parent="." unique_id=418030459]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -90.0
+offset_right = 120.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 28
+
+[node name="SuitSpades" type="Label" parent="SuitRow" unique_id=605004797]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.5, 1, 0.6)
+theme_override_font_sizes/font_size = 28
+text = "♠"
+
+[node name="SuitHearts" type="Label" parent="SuitRow" unique_id=1701915321]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.2, 0.3, 0.6)
+theme_override_font_sizes/font_size = 28
+text = "♥"
+
+[node name="SuitDiamonds" type="Label" parent="SuitRow" unique_id=2010311385]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.2, 0.3, 0.6)
+theme_override_font_sizes/font_size = 28
+text = "♦"
+
+[node name="SuitClubs" type="Label" parent="SuitRow" unique_id=2098184311]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.5, 1, 0.6)
+theme_override_font_sizes/font_size = 28
+text = "♣"
+
+[node name="Title" type="Label" parent="." unique_id=943906890]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.4, 0, 0.8, 0.8)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/shadow_outline_size = 12
+theme_override_font_sizes/font_size = 96
+text = "SUITBOUND"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterLayout" type="CenterContainer" parent="." unique_id=1961643797]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -20.0
+offset_right = 180.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuPanel" type="PanelContainer" parent="CenterLayout" unique_id=784292336]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterLayout/MenuPanel" unique_id=777218964]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MarginInner" type="MarginContainer" parent="CenterLayout/MenuPanel/VBoxContainer" unique_id=756197519]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Buttons" type="VBoxContainer" parent="CenterLayout/MenuPanel/VBoxContainer/MarginInner" unique_id=431357162]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="StartButton" type="Button" parent="CenterLayout/MenuPanel/VBoxContainer/MarginInner/Buttons" unique_id=627904978]
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "START"
+
+[node name="QuitButton" type="Button" parent="CenterLayout/MenuPanel/VBoxContainer/MarginInner/Buttons" unique_id=557124157]
+custom_minimum_size = Vector2(280, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.45, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "QUIT"
+
+[node name="VersionLabel" type="Label" parent="." unique_id=285335466]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 18.0
+offset_top = 310.0
+offset_right = 200.0
+offset_bottom = 330.0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.3, 0.25, 0.45, 1)
+theme_override_font_sizes/font_size = 13
+text = "SUITBOUND  v0.1  —  Early Build"

@@ -1,0 +1,707 @@
+[gd_scene format=3 uid="uid://dk8263rnilftd"]
+
+[ext_resource type="Script" uid="uid://cxgoytk32bwsn" path="res://Scripts/Managers/GameManager.cs" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://dj0lbjy3dj6mm" path="res://Scenes/Prefab/CardNode.tscn" id="2_8gbba"]
+[ext_resource type="Texture2D" uid="uid://b5cspa2euwme4" path="res://Assets/Cards/card_back_1.png" id="3_8gbba"]
+[ext_resource type="Shader" uid="uid://b0rs4q5gklmxg" path="res://Assets/Shaders/background_swirl.gdshader" id="4_swirl"]
+[ext_resource type="Shader" uid="uid://bhegxsvhjhc1r" path="res://Assets/Shaders/crt_postprocess.gdshader" id="5_crt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_swirl"]
+shader = ExtResource("4_swirl")
+shader_parameter/colour_1 = Color(0.04, 0.03, 0.09, 1)
+shader_parameter/colour_2 = Color(0.1, 0.08, 0.2, 1)
+shader_parameter/colour_3 = Color(0.45, 0.05, 0.05, 1)
+shader_parameter/spin_time = 0.0
+shader_parameter/contrast = 2.0
+shader_parameter/spin_amount = 0.3
+shader_parameter/pixel_filter = 700.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bo1nx"]
+bg_color = Color(0.13292658, 0.110916086, 0.27443543, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crt"]
+shader = ExtResource("5_crt")
+shader_parameter/distortion_fac = Vector2(1.03, 1.04)
+shader_parameter/scale_fac = Vector2(1.01, 1.01)
+shader_parameter/feather_fac = 0.02
+shader_parameter/noise_fac = 0.12
+shader_parameter/crt_intensity = 0.45
+shader_parameter/scanline_intensity = 0.18
+
+[node name="Main" type="Control" unique_id=1627263180 node_paths=PackedStringArray("CardArea", "PlayButton", "DiscardButton", "BackgroundTexture", "RiftButton", "RiftCountLabel", "RiftModal", "RiftGrid", "CloseModalButton", "HandTypeLabel", "TargetScoreLabel", "CurrentScoreLabel", "BaseChipsLabel", "MultLabel", "PlaysLabel", "DiscardsLabel", "RoundNameLabel", "BossEffectLabel", "DeckCountLabel", "ActiveEffectsLabel", "CoinsLabel", "TavernUI", "ShopGrid", "LeaveTavernButton", "TavernCoinsLabel", "TavernArcanaGrid", "TavernDeckCountLabel", "ArcanaGrid", "PlayedArea", "GameOverScreen", "GameOverReasonLabel", "ReturnToMenuButton", "RestartButton", "WinScreen", "WinStatsLabel", "WinMenuButton")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bo1nx")
+CardScene = ExtResource("2_8gbba")
+CardArea = NodePath("GameUI/MainSplit/PlayBoard/BottomStage/CardArea")
+PlayButton = NodePath("GameUI/MainSplit/PlayBoard/BottomStage/ActionButtons/PlayButton")
+DiscardButton = NodePath("GameUI/MainSplit/PlayBoard/BottomStage/ActionButtons/DiscardButton")
+BackgroundTexture = NodePath("GameUI/MainSplit/PlayBoard/TopBar/DeckPanel/DeckImage")
+NormalBackgrounds = Array[Texture2D]([])
+RiftButton = NodePath("GameUI/MainSplit/LeftHUD/VBoxContainer/RiftContainer/RiftButton")
+RiftCountLabel = NodePath("GameUI/MainSplit/LeftHUD/VBoxContainer/RiftContainer/RiftCountLabel")
+RiftModal = NodePath("ModalLayer/RiftModal")
+RiftGrid = NodePath("ModalLayer/RiftModal/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/RiftGrid")
+CloseModalButton = NodePath("ModalLayer/RiftModal/PanelContainer/MarginContainer/VBoxContainer/CloseModalButton")
+HandTypeLabel = NodePath("GameUI/MainSplit/LeftHUD/VBoxContainer/HandTypeLabel")
+TargetScoreLabel = NodePath("GameUI/MainSplit/LeftHUD/VBoxContainer/TargetScoreLabel")
+CurrentScoreLabel = NodePath("GameUI/MainSplit/LeftHUD/VBoxContainer/CurrentScoreLabel")
+BaseChipsLabel = NodePath("GameUI/MainSplit/LeftHUD/VBoxContainer/MultBox/BaseChipsLabel")
+MultLabel = NodePath("GameUI/MainSplit/LeftHUD/VBoxContainer/MultBox/MultLabel")
+PlaysLabel = NodePath("GameUI/MainSplit/LeftHUD/VBoxContainer/StatsBox/PlaysLabel")
+DiscardsLabel = NodePath("GameUI/MainSplit/LeftHUD/VBoxContainer/StatsBox/DiscardsLabel")
+RoundNameLabel = NodePath("GameUI/MainSplit/LeftHUD/VBoxContainer/RoundNameLabel")
+BossEffectLabel = NodePath("GameUI/MainSplit/LeftHUD/VBoxContainer/BossEffectLabel")
+DeckCountLabel = NodePath("GameUI/MainSplit/PlayBoard/TopBar/DeckPanel/DeckCountLabel")
+ActiveEffectsLabel = NodePath("GameUI/MainSplit/LeftHUD/VBoxContainer/ActiveEffectsLabel")
+CoinsLabel = NodePath("GameUI/MainSplit/LeftHUD/VBoxContainer/CoinsLabel")
+TavernUI = NodePath("TavernUI")
+ShopGrid = NodePath("TavernUI/MarginContainer/HBoxContainer/RightSide/Zone3/HBoxContainer/OfferingsBox/Row1/ShopGrid")
+LeaveTavernButton = NodePath("TavernUI/MarginContainer/HBoxContainer/RightSide/Zone3/HBoxContainer/ActionBox/LeaveTavernButton")
+TavernCoinsLabel = NodePath("TavernUI/MarginContainer/HBoxContainer/Zone1/VBoxContainer/TavernCoinsLabel")
+TavernArcanaGrid = NodePath("TavernUI/MarginContainer/HBoxContainer/RightSide/Zone2/TavernArcanaGrid")
+TavernDeckCountLabel = NodePath("TavernUI/MarginContainer/HBoxContainer/Zone1/VBoxContainer/Label5")
+ArcanaGrid = NodePath("GameUI/MainSplit/PlayBoard/TopBar/ArcanaGrid")
+PlayedArea = NodePath("GameUI/MainSplit/PlayBoard/CenterStage/PlayedArea")
+GameOverScreen = NodePath("GameOverScreen")
+GameOverReasonLabel = NodePath("GameOverScreen/CenterContainer/VBoxContainer/GameOverReasonLabel")
+ReturnToMenuButton = NodePath("GameOverScreen/CenterContainer/VBoxContainer/ButtonRow/ReturnToMenuButton")
+RestartButton = NodePath("GameOverScreen/CenterContainer/VBoxContainer/ButtonRow/RestartButton")
+WinScreen = NodePath("WinScreen")
+WinStatsLabel = NodePath("WinScreen/CenterContainer/VBoxContainer/WinStatsLabel")
+WinMenuButton = NodePath("WinScreen/CenterContainer/VBoxContainer/ButtonRow/WinMenuButton")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=53995209]
+anchor_mode = 0
+
+[node name="BackgroundSwirl" type="ColorRect" parent="." unique_id=1788201976]
+material = SubResource("ShaderMaterial_swirl")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=1029485123]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DarkOverlay" type="ColorRect" parent="Background" unique_id=2029485124]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="GameUI" type="MarginContainer" parent="." unique_id=185866361]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="MainSplit" type="HBoxContainer" parent="GameUI" unique_id=458894071]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="LeftHUD" type="PanelContainer" parent="GameUI/MainSplit" unique_id=1942335484]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameUI/MainSplit/LeftHUD" unique_id=1634506055]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RoundNameLabel" type="Label" parent="GameUI/MainSplit/LeftHUD/VBoxContainer" unique_id=901427131]
+layout_mode = 2
+text = "Round 1 - Boss Skirmish"
+horizontal_alignment = 1
+
+[node name="BossEffectLabel" type="Label" parent="GameUI/MainSplit/LeftHUD/VBoxContainer" unique_id=1712953378]
+layout_mode = 2
+text = "Boss: The Siphon"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HSeparator" type="HSeparator" parent="GameUI/MainSplit/LeftHUD/VBoxContainer" unique_id=124538396]
+layout_mode = 2
+
+[node name="HandTypeLabel" type="Label" parent="GameUI/MainSplit/LeftHUD/VBoxContainer" unique_id=72211702]
+layout_mode = 2
+text = "Hand: ???"
+horizontal_alignment = 1
+
+[node name="CurrentScoreLabel" type="Label" parent="GameUI/MainSplit/LeftHUD/VBoxContainer" unique_id=752541614]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Score: 0"
+horizontal_alignment = 1
+
+[node name="TargetScoreLabel" type="Label" parent="GameUI/MainSplit/LeftHUD/VBoxContainer" unique_id=778956367]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Target: 800"
+horizontal_alignment = 1
+
+[node name="MultBox" type="HBoxContainer" parent="GameUI/MainSplit/LeftHUD/VBoxContainer" unique_id=2135546685]
+layout_mode = 2
+alignment = 1
+
+[node name="BaseChipsLabel" type="Label" parent="GameUI/MainSplit/LeftHUD/VBoxContainer/MultBox" unique_id=1719546098]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.6, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="Label" type="Label" parent="GameUI/MainSplit/LeftHUD/VBoxContainer/MultBox" unique_id=518090088]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = " X "
+
+[node name="MultLabel" type="Label" parent="GameUI/MainSplit/LeftHUD/VBoxContainer/MultBox" unique_id=1497199251]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="HSeparator2" type="HSeparator" parent="GameUI/MainSplit/LeftHUD/VBoxContainer" unique_id=1329155051]
+layout_mode = 2
+
+[node name="StatsBox" type="HBoxContainer" parent="GameUI/MainSplit/LeftHUD/VBoxContainer" unique_id=853792780]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PlaysLabel" type="Label" parent="GameUI/MainSplit/LeftHUD/VBoxContainer/StatsBox" unique_id=901511801]
+layout_mode = 2
+text = "Plays: 4"
+
+[node name="DiscardsLabel" type="Label" parent="GameUI/MainSplit/LeftHUD/VBoxContainer/StatsBox" unique_id=1441441438]
+layout_mode = 2
+text = "Discards: 3"
+
+[node name="CoinsLabel" type="Label" parent="GameUI/MainSplit/LeftHUD/VBoxContainer" unique_id=1855973210]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0, 1)
+text = "Coins: $0"
+horizontal_alignment = 1
+
+[node name="HSeparator3" type="HSeparator" parent="GameUI/MainSplit/LeftHUD/VBoxContainer" unique_id=1214532282]
+layout_mode = 2
+
+[node name="ActiveEffectsLabel" type="Label" parent="GameUI/MainSplit/LeftHUD/VBoxContainer" unique_id=526342901]
+layout_mode = 2
+text = "Active Resonances:
+None"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HSeparator4" type="HSeparator" parent="GameUI/MainSplit/LeftHUD/VBoxContainer" unique_id=598151098]
+layout_mode = 2
+
+[node name="RiftContainer" type="VBoxContainer" parent="GameUI/MainSplit/LeftHUD/VBoxContainer" unique_id=294839093]
+layout_mode = 2
+alignment = 1
+
+[node name="RiftButton" type="Button" parent="GameUI/MainSplit/LeftHUD/VBoxContainer/RiftContainer" unique_id=2035340117]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_bo1nx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bo1nx")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bo1nx")
+
+[node name="RiftCountLabel" type="Label" parent="GameUI/MainSplit/LeftHUD/VBoxContainer/RiftContainer" unique_id=50434535]
+layout_mode = 2
+text = "Rift: 0 Cards"
+horizontal_alignment = 1
+
+[node name="PlayBoard" type="VBoxContainer" parent="GameUI/MainSplit" unique_id=913100152]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TopBar" type="HBoxContainer" parent="GameUI/MainSplit/PlayBoard" unique_id=1825405782]
+layout_mode = 2
+
+[node name="ArcanaGrid" type="GridContainer" parent="GameUI/MainSplit/PlayBoard/TopBar" unique_id=1912351126]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 5
+
+[node name="DeckPanel" type="VBoxContainer" parent="GameUI/MainSplit/PlayBoard/TopBar" unique_id=766797023]
+layout_mode = 2
+alignment = 2
+
+[node name="DeckImage" type="TextureRect" parent="GameUI/MainSplit/PlayBoard/TopBar/DeckPanel" unique_id=1600703671]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+texture = ExtResource("3_8gbba")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DeckCountLabel" type="Label" parent="GameUI/MainSplit/PlayBoard/TopBar/DeckPanel" unique_id=1750032864]
+layout_mode = 2
+text = "52/52"
+horizontal_alignment = 1
+
+[node name="CenterStage" type="Control" parent="GameUI/MainSplit/PlayBoard" unique_id=1520491930]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayedArea" type="Control" parent="GameUI/MainSplit/PlayBoard/CenterStage" unique_id=1991927336]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BottomStage" type="VBoxContainer" parent="GameUI/MainSplit/PlayBoard" unique_id=225318896]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="CardArea" type="HBoxContainer" parent="GameUI/MainSplit/PlayBoard/BottomStage" unique_id=875327011]
+layout_mode = 2
+theme_override_constants/separation = -10
+alignment = 1
+
+[node name="ActionButtons" type="HBoxContainer" parent="GameUI/MainSplit/PlayBoard/BottomStage" unique_id=20088184]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="GameUI/MainSplit/PlayBoard/BottomStage/ActionButtons" unique_id=1329922832]
+custom_minimum_size = Vector2(140, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.6, 1, 1)
+text = "PLAY HAND"
+
+[node name="DiscardButton" type="Button" parent="GameUI/MainSplit/PlayBoard/BottomStage/ActionButtons" unique_id=1091705876]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.2, 0.2, 1)
+text = "DISCARD"
+
+[node name="ModalLayer" type="CanvasLayer" parent="." unique_id=1551178238]
+follow_viewport_enabled = true
+
+[node name="RiftModal" type="ColorRect" parent="ModalLayer" unique_id=1370834607]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="PanelContainer" type="PanelContainer" parent="ModalLayer/RiftModal" unique_id=372721277]
+custom_minimum_size = Vector2(800, 400)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ModalLayer/RiftModal/PanelContainer" unique_id=1157635185]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ModalLayer/RiftModal/PanelContainer/MarginContainer" unique_id=810367427]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ModalLayer/RiftModal/PanelContainer/MarginContainer/VBoxContainer" unique_id=2058608674]
+custom_minimum_size = Vector2(400, 10)
+layout_mode = 2
+size_flags_vertical = 0
+text = "THE RIFT - Discarded Cards"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ModalLayer/RiftModal/PanelContainer/MarginContainer/VBoxContainer" unique_id=495619695]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RiftGrid" type="VBoxContainer" parent="ModalLayer/RiftModal/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer" unique_id=121669584]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+
+[node name="CloseModalButton" type="Button" parent="ModalLayer/RiftModal/PanelContainer/MarginContainer/VBoxContainer" unique_id=222000251]
+layout_mode = 2
+text = "Close"
+
+[node name="TavernUI" type="ColorRect" parent="." unique_id=456789123]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.866667)
+
+[node name="MarginContainer" type="MarginContainer" parent="TavernUI" unique_id=96490883]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TavernUI/MarginContainer" unique_id=1564513254]
+layout_mode = 2
+
+[node name="Zone1" type="PanelContainer" parent="TavernUI/MarginContainer/HBoxContainer" unique_id=242635362]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TavernUI/MarginContainer/HBoxContainer/Zone1" unique_id=1885830655]
+layout_mode = 2
+
+[node name="Label1" type="Label" parent="TavernUI/MarginContainer/HBoxContainer/Zone1/VBoxContainer" unique_id=488216276]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "The Tavern"
+horizontal_alignment = 1
+
+[node name="HSeparator1" type="HSeparator" parent="TavernUI/MarginContainer/HBoxContainer/Zone1/VBoxContainer" unique_id=783212913]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="TavernUI/MarginContainer/HBoxContainer/Zone1/VBoxContainer" unique_id=1152786503]
+layout_mode = 2
+text = "Next: The Siphon"
+
+[node name="Label3" type="Label" parent="TavernUI/MarginContainer/HBoxContainer/Zone1/VBoxContainer" unique_id=1429242718]
+layout_mode = 2
+text = "Target: 800"
+
+[node name="HSeparator2" type="HSeparator" parent="TavernUI/MarginContainer/HBoxContainer/Zone1/VBoxContainer" unique_id=1731951950]
+layout_mode = 2
+
+[node name="TavernCoinsLabel" type="Label" parent="TavernUI/MarginContainer/HBoxContainer/Zone1/VBoxContainer" unique_id=123456789]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "Wallet: $24"
+
+[node name="Label5" type="Label" parent="TavernUI/MarginContainer/HBoxContainer/Zone1/VBoxContainer" unique_id=1867050744]
+layout_mode = 2
+text = "Deck: 52/52"
+
+[node name="RightSide" type="VBoxContainer" parent="TavernUI/MarginContainer/HBoxContainer" unique_id=1530982386]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Zone2" type="MarginContainer" parent="TavernUI/MarginContainer/HBoxContainer/RightSide" unique_id=97107183]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="TavernArcanaGrid" type="GridContainer" parent="TavernUI/MarginContainer/HBoxContainer/RightSide/Zone2" unique_id=1027507014]
+layout_mode = 2
+columns = 4
+
+[node name="Zone3" type="PanelContainer" parent="TavernUI/MarginContainer/HBoxContainer/RightSide" unique_id=2026226203]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TavernUI/MarginContainer/HBoxContainer/RightSide/Zone3" unique_id=1091824677]
+layout_mode = 2
+
+[node name="ActionBox" type="VBoxContainer" parent="TavernUI/MarginContainer/HBoxContainer/RightSide/Zone3/HBoxContainer" unique_id=378786308]
+layout_mode = 2
+alignment = 1
+
+[node name="LeaveTavernButton" type="Button" parent="TavernUI/MarginContainer/HBoxContainer/RightSide/Zone3/HBoxContainer/ActionBox" unique_id=321654987]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.5, 0.5, 1)
+text = "Proceed to Skirmish"
+
+[node name="OfferingsBox" type="VBoxContainer" parent="TavernUI/MarginContainer/HBoxContainer/RightSide/Zone3/HBoxContainer" unique_id=1703452386]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Row1" type="HBoxContainer" parent="TavernUI/MarginContainer/HBoxContainer/RightSide/Zone3/HBoxContainer/OfferingsBox" unique_id=1369483523]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ShopGrid" type="GridContainer" parent="TavernUI/MarginContainer/HBoxContainer/RightSide/Zone3/HBoxContainer/OfferingsBox/Row1" unique_id=987654321]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 3
+
+[node name="Row2" type="HBoxContainer" parent="TavernUI/MarginContainer/HBoxContainer/RightSide/Zone3/HBoxContainer/OfferingsBox" unique_id=1099413607]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ShopGrid_Rites" type="GridContainer" parent="TavernUI/MarginContainer/HBoxContainer/RightSide/Zone3/HBoxContainer/OfferingsBox/Row2" unique_id=1885493786]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 3
+
+[node name="GameOverScreen" type="Control" parent="." unique_id=716301765]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="GameOverScreen" unique_id=350252763]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.035, 0.01, 0.05, 0.92)
+
+[node name="CenterContainer" type="CenterContainer" parent="GameOverScreen" unique_id=7547468]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverScreen/CenterContainer" unique_id=1866793583]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="GameOverTitle" type="Label" parent="GameOverScreen/CenterContainer/VBoxContainer" unique_id=532719726]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 72
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="GameOverSub" type="Label" parent="GameOverScreen/CenterContainer/VBoxContainer" unique_id=1973203498]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.5, 0.8, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="GameOverReasonLabel" type="Label" parent="GameOverScreen/CenterContainer/VBoxContainer" unique_id=1880945475]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HSep" type="HSeparator" parent="GameOverScreen/CenterContainer/VBoxContainer" unique_id=1499659369]
+layout_mode = 2
+
+[node name="ButtonRow" type="HBoxContainer" parent="GameOverScreen/CenterContainer/VBoxContainer" unique_id=1263167065]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="ReturnToMenuButton" type="Button" parent="GameOverScreen/CenterContainer/VBoxContainer/ButtonRow" unique_id=565031154]
+custom_minimum_size = Vector2(180, 55)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "MAIN MENU"
+
+[node name="RestartButton" type="Button" parent="GameOverScreen/CenterContainer/VBoxContainer/ButtonRow" unique_id=954799727]
+custom_minimum_size = Vector2(180, 55)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.7, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "TRY AGAIN"
+
+[node name="WinScreen" type="Control" parent="." unique_id=1272354771]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="WinScreen" unique_id=1429094856]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.03, 0.07, 0.96)
+
+[node name="GoldAccentTop" type="ColorRect" parent="WinScreen" unique_id=33635023]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 3.0
+grow_horizontal = 2
+color = Color(0.8, 0.65, 0.1, 0.6)
+
+[node name="GoldAccentBottom" type="ColorRect" parent="WinScreen" unique_id=1449852150]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.8, 0.65, 0.1, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="WinScreen" unique_id=1745144601]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WinScreen/CenterContainer" unique_id=15077354]
+layout_mode = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="SuitRow" type="HBoxContainer" parent="WinScreen/CenterContainer/VBoxContainer" unique_id=951986768]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Spade" type="Label" parent="WinScreen/CenterContainer/VBoxContainer/SuitRow" unique_id=2083703933]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.65, 1, 0.7)
+theme_override_font_sizes/font_size = 32
+text = "♠"
+
+[node name="Heart" type="Label" parent="WinScreen/CenterContainer/VBoxContainer/SuitRow" unique_id=1109414625]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.25, 0.35, 0.7)
+theme_override_font_sizes/font_size = 32
+text = "♥"
+
+[node name="Diamond" type="Label" parent="WinScreen/CenterContainer/VBoxContainer/SuitRow" unique_id=259733987]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.25, 0.35, 0.7)
+theme_override_font_sizes/font_size = 32
+text = "♦"
+
+[node name="Club" type="Label" parent="WinScreen/CenterContainer/VBoxContainer/SuitRow" unique_id=2073962069]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.65, 1, 0.7)
+theme_override_font_sizes/font_size = 32
+text = "♣"
+
+[node name="WinTitle" type="Label" parent="WinScreen/CenterContainer/VBoxContainer" unique_id=1471991127]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.3, 1)
+theme_override_colors/font_shadow_color = Color(0.6, 0.4, 0, 0.7)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/shadow_outline_size = 16
+theme_override_font_sizes/font_size = 80
+text = "YOU WON"
+horizontal_alignment = 1
+
+[node name="WinSub" type="Label" parent="WinScreen/CenterContainer/VBoxContainer" unique_id=340828605]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.45, 0.85, 1)
+theme_override_font_sizes/font_size = 19
+text = "You survived the Rift."
+horizontal_alignment = 1
+
+[node name="HSep" type="HSeparator" parent="WinScreen/CenterContainer/VBoxContainer" unique_id=367213474]
+layout_mode = 2
+
+[node name="WinStatsLabel" type="Label" parent="WinScreen/CenterContainer/VBoxContainer" unique_id=391069214]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.82, 0.82, 1)
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HSep2" type="HSeparator" parent="WinScreen/CenterContainer/VBoxContainer" unique_id=1820059772]
+layout_mode = 2
+
+[node name="ButtonRow" type="HBoxContainer" parent="WinScreen/CenterContainer/VBoxContainer" unique_id=888022315]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="WinMenuButton" type="Button" parent="WinScreen/CenterContainer/VBoxContainer/ButtonRow" unique_id=1101022169]
+custom_minimum_size = Vector2(200, 58)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "RETURN TO MENU"
+
+[node name="WinRestartButton" type="Button" parent="WinScreen/CenterContainer/VBoxContainer/ButtonRow" unique_id=1893842843]
+visible = false
+custom_minimum_size = Vector2(200, 58)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.7, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "RUN AGAIN"
+
+[node name="CRTLayer" type="CanvasLayer" parent="." unique_id=1200992292]
+layer = 10
+
+[node name="CRTOverlay" type="ColorRect" parent="CRTLayer" unique_id=1023922255]
+material = SubResource("ShaderMaterial_crt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

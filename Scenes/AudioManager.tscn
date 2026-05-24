@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d0iodxvvb44ms"]
+
+[ext_resource type="Script" uid="uid://cepjjfmouix2n" path="res://Scripts/Managers/AudioManager.cs" id="1_script"]
+[ext_resource type="AudioStream" uid="uid://byu2k4lvg6ddy" path="res://Assets/sounds/card1.ogg" id="2_ncvnl"]
+[ext_resource type="AudioStream" uid="uid://tdwqe7vlk3r0" path="res://Assets/sounds/gong.ogg" id="3_x8qvj"]
+[ext_resource type="AudioStream" uid="uid://bklgtmn4x0jey" path="res://Assets/sounds/multhit2.ogg" id="4_vbys1"]
+[ext_resource type="AudioStream" uid="uid://dylugib0uodvm" path="res://Assets/sounds/explosion1.ogg" id="5_va48u"]
+[ext_resource type="AudioStream" uid="uid://bufuso8ft5kwx" path="res://Assets/sounds/music2.ogg" id="6_vbys1"]
+[ext_resource type="AudioStream" uid="uid://dcmm0sd8d1oxo" path="res://Assets/sounds/music5.ogg" id="7_va48u"]
+[ext_resource type="AudioStream" uid="uid://d1wdcdnksbfbs" path="res://Assets/sounds/negative.ogg" id="8_va48u"]
+
+[node name="AudioManager" type="Node" unique_id=2032635066]
+script = ExtResource("1_script")
+CardSnapSound = ExtResource("2_ncvnl")
+RiftThudSound = ExtResource("3_x8qvj")
+ScoreTickSound = ExtResource("4_vbys1")
+SeveranceSound = ExtResource("5_va48u")
+NormalMusic = ExtResource("6_vbys1")
+BossMusic = ExtResource("7_va48u")
+GameOverSound = ExtResource("8_va48u")

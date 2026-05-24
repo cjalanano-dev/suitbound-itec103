@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dj0lbjy3dj6mm"]
+
+[ext_resource type="Script" uid="uid://b7r0ngnh5iqsr" path="res://Scripts/Nodes/CardNode.cs" id="1_7qt7d"]
+[ext_resource type="Texture2D" uid="uid://cih5s3t4wfj5k" path="res://Assets/Cards/card_clubs_jack.png" id="2_dfj5v"]
+
+[node name="CardNode" type="Control" unique_id=1946932791]
+custom_minimum_size = Vector2(100, 150)
+layout_mode = 3
+anchor_right = 0.087000005
+anchor_bottom = 0.231
+offset_right = -0.22400665
+offset_bottom = 0.31199646
+script = ExtResource("1_7qt7d")
+
+[node name="CardArt" type="TextureRect" parent="." unique_id=1128085871]
+texture_filter = 1
+custom_minimum_size = Vector2(71, 95)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0400001
+anchor_bottom = 0.97300005
+offset_left = -4.0
+offset_top = 1.0
+offset_bottom = 0.049987793
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_dfj5v")
+expand_mode = 1
+stretch_mode = 5
